@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover">
+    <title>กิจกรรมแชร์ LIFF</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h3 {
+            /* ลดขนาดตัวอักษรของ "กิจกรรมง่ายๆแค่แชร์" */
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .share-button {
+            background-color: #00B900; /* สีเขียวของ LINE */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 18px;
+            margin: 10px 0;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px #009900;
+            transition: all 0.2s;
+        }
+        .share-button:active {
+            box-shadow: 0 2px #009900;
+            transform: translateY(2px);
+        }
+        .status-message {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .bottom-section {
+            background-color: #e0e0e0; /* สีเทาอ่อนสำหรับพื้นหลังช่วงล่าง */
+            padding: 15px 0;
+            margin-top: 20px;
+            border-radius: 0 0 10px 10px;
+        }
+        .footer-text {
+            color: #666;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>กิจกรรมง่ายๆแค่แชร์</h3>
+
+        <button class="share-button" id="btnShare" onclick="shareFlexMessage()">
+            💬 แชร์
+        </button>
+
+        <div id="status" class="status-message" style="display: none;"></div>
+
+        <div class="bottom-section">
+            <p class="footer-text">ส่งให้เพื่อนหรือกลุ่มตามที่กำหนดใว้ข้างต้น ( เสร็จแล้วแคปภาพส่ง )</p>
+        </div>
+    </div>
+
+    <script>
+        // *** อัปเดต LIFF ID ใหม่ ***
+        const LIFF_ID = "2008464608-QgWn1Rzj"; 
+
+        // โครงสร้าง Flex Message ที่ปรับปรุงแล้ว
+        const flexMessage = {
+            "type": "bubble",
+            "hero": {
+                "type": "image",
+                // *** อัปเดต URL รูปภาพ Flex ใหม่ ***
+                "url": "https://img2.pic.in.th/pic/7551cee4-8d0d-46ea-b9a7-7011e374398d.jpg",
+                "size": "full",
+                "aspectRatio": "20:13",
+                "aspectMode": "cover",
+                "action": {
+                    "type": "uri",
+                    "uri": "https://winnerslot88.com" // คลิ๊กที่รูปไปหน้าสมัครสมาชิก
+                }
+            },
+            "body": {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [
+                    {
+                        "type": "text",
+                        "text": "🔥 แจกหนัก จัดเต็ม! โปรโมชั่นสุดเร้าใจ 🔥",
+                        "weight": "bold",
+                        "size": "xl",
+                        "align": "center",
+                        "color": "#333333"
+                    },
+                    {
+                        "type": "text",
+                        "text": "โอกาสทองมาถึงแล้ว! เพียงแชร์กิจกรรมเพื่อรับสิทธิพิเศษและเครดิตฟรีทันที",
+                        "size": "sm",
+                        "margin": "md",
+                        "wrap": true,
+                        "align": "center",
+                        "color": "#666666"
+                    }
+                ]
+            },
+            "footer": {
+                "type": "box",
+                "layout": "vertical",
+                "spacing": "sm",
+                "contents": [
+                    {
+                        "type": "button",
+                        "style": "primary",
+                        "color": "#FFC107", // สีทอง/เหลือง
+                        "action": {
+                            "type": "uri",
+                            "label": "➡️รับเครดิตฟรี⬅️",
+                            // *** อัปเดต URL ปุ่มที่ 1 ใหม่ ***
+                            "uri": "https://lin.ee/C9Z3Fdy"
+                        }
+                    },
+                    {
+                        "type": "button",
+                        "style": "secondary",
+                        "color": "#4CAF50", // สีเขียว
+                        "action": {
+                            "type": "uri",
+                            "label": "สมัครสมาชิก",
+                            // *** อัปเดต URL ปุ่มที่ 2 ใหม่ ***
+                            "uri": "https://winnerslot88.com"
+                        }
+                    }
+                ]
+            }
+        };
+
+        // ฟังก์ชันเริ่มต้น LIFF และ Login (ไม่เปลี่ยนแปลง)
+        function initializeLiff() {
+            liff.init({
+                liffId: LIFF_ID
+            }).then(() => {
+                if (!liff.isLoggedIn() && !liff.isInClient()) {
+                    liff.login();
+                }
+            }).catch((err) => {
+                console.error("LIFF initialization failed", err);
+            });
+        }
+
+        // ฟังก์ชันสำหรับแชร์ Flex Message (ไม่เปลี่ยนแปลง)
+        async function shareFlexMessage() {
+            if (!liff.isLoggedIn()) {
+                liff.login();
+                return;
+            }
+
+            if (!liff.isApiAvailable('shareTargetPicker')) {
+                alert('ฟังก์ชัน Share Target Picker ไม่พร้อมใช้งาน');
+                return;
+            }
+
+            try {
+                const result = await liff.shareTargetPicker(
+                    [
+                        {
+                            "type": "flex",
+                            "altText": "กิจกรรมง่ายๆแค่แชร์รับเครดิตฟรี!",
+                            "contents": flexMessage
+                        }
+                    ],
+                    { isMultiple: true }
+                );
+
+                if (result) {
+                    document.getElementById('status').style.display = 'block';
+                    document.getElementById('status').innerHTML = '✅ “แชร์สำเร็จ! ขอบคุณที่ร่วมกิจกรรม”';
+                } else {
+                    document.getElementById('status').style.display = 'block';
+                    document.getElementById('status').innerHTML = '❌ การแชร์ถูกยกเลิก';
+                }
+
+            } catch (error) {
+                console.error("Error sharing message", error);
+                document.getElementById('status').style.display = 'block';
+                document.getElementById('status').innerHTML = '⚠️ เกิดข้อผิดพลาด';
+            }
+        }
+
+        // เริ่มต้น LIFF เมื่อหน้าเว็บโหลด
+        window.onload = initializeLiff;
+    </script>
+</body>
+</html>
+
